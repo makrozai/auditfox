@@ -23,3 +23,5 @@ Primera versión pública.
 ### Corregido
 
 - `robotsBlocked` de crawlie se interpretaba como booleano cuando podía ser un arreglo vacío; los sitios sin bloqueo se marcaban como “escondidos”.
+- Los CLIs de crawlie, Unlighthouse y Lighthouse se ejecutan con Node directamente, sin `shell`, para evitar inyección de comandos con URLs externas en Windows.
+- Actualizado `cross-spawn` (vulnerabilidad crítica en Windows) mediante `npm audit fix`.

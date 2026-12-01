@@ -48,12 +48,22 @@ function parseArgs(argv) {
   return args;
 }
 
-function runBin(cmd, cmdArgs, label) {
+function runBin(binPath, cmdArgs, label) {
   console.log(`\n▶ ${label}...`);
-  const res = spawnSync(cmd, cmdArgs, { stdio: 'inherit', shell: process.platform === 'win32' });
+  // Run the JS entry point with Node, without a shell, so URL arguments cannot
+  // be interpreted as shell commands on Windows.
+  const res = spawnSync(process.execPath, [binPath, ...cmdArgs], { stdio: 'inherit' });
   if (res.status !== 0) {
     throw new Error(`${label} falló con código ${res.status}`);
   }
+}
+
+function resolveBin(rootDir, pkgName, binName) {
+  const pkgPath = path.join(rootDir, 'node_modules', pkgName, 'package.json');
+  const pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf8'));
+  const rel = typeof pkg.bin === 'string' ? pkg.bin : pkg.bin?.[binName];
+  if (!rel) throw new Error(`No se encontró el binario ${binName} de ${pkgName}. Ejecutá npm install.`);
+  return path.join(path.dirname(pkgPath), rel);
 }
 
 async function fetchText(url, { timeout = 20000, method = 'GET' } = {}) {
@@ -171,10 +181,11 @@ function zipDeliverables(outDir) {
   const zipPath = path.join(outDir, 'reporte-completo.zip');
   try {
     if (process.platform === 'win32') {
-      const list = files.map((f) => `'${f}'`).join(',');
+      const ps = (value) => `'${String(value).replace(/'/g, "''")}'`;
+      const list = files.map(ps).join(',');
       const res = spawnSync(
         'powershell.exe',
-        ['-NoProfile', '-Command', `Compress-Archive -Path ${list} -DestinationPath '${zipPath}' -Force`],
+        ['-NoProfile', '-Command', `Compress-Archive -Path ${list} -DestinationPath ${ps(zipPath)} -Force`],
         { stdio: 'inherit' }
       );
       if (res.status !== 0) return null;
@@ -216,9 +227,9 @@ async function main() {
   }
 
   const rootDir = process.cwd();
-  const binDir = path.join(rootDir, 'node_modules', '.bin');
-  const crawlieBin = path.join(binDir, process.platform === 'win32' ? 'crawlie.cmd' : 'crawlie');
-  const unlighthouseBin = path.join(binDir, process.platform === 'win32' ? 'unlighthouse-ci.cmd' : 'unlighthouse-ci');
+  const crawlieBin = resolveBin(rootDir, 'crawlie', 'crawlie');
+  const unlighthouseBin = resolveBin(rootDir, '@unlighthouse/cli', 'unlighthouse-ci');
+  const lighthouseBin = resolveBin(rootDir, 'lighthouse', 'lighthouse');
 
   let crawlieJsonPath;
   let mobileDir;
@@ -245,6 +256,9 @@ async function main() {
   } else {
     const normalizedUrl = args.url.startsWith('http') ? args.url : `https://${args.url}`;
     const parsed = new URL(normalizedUrl);
+    if (!/^https?:$/.test(parsed.protocol)) {
+      throw new Error('Solo se admiten URLs http o https.');
+    }
     const host = parsed.host.replace(/[:]/g, '_');
     outDir = path.resolve(args.out || path.join(rootDir, 'reports', `${host}-${stamp}`));
 
@@ -310,7 +324,7 @@ async function main() {
       })
     : null;
 
-  const competitor = args.competitor ? await runCompetitorAudit({ url: args.competitor, binDir, outDir }) : null;
+  const competitor = args.competitor ? await runCompetitorAudit({ url: args.competitor, lighthouseBin, outDir }) : null;
 
   const model = buildAuditModel({
     crawlie,
