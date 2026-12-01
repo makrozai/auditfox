@@ -12,7 +12,7 @@
 <p align="center">
   <a href="https://github.com/makrozai/auditfox/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/makrozai/auditfox/actions/workflows/ci.yml/badge.svg"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-250d3a"></a>
-  <img alt="Node 20+" src="https://img.shields.io/badge/node-%3E%3D20-250d3a">
+  <img alt="Node 22.19+" src="https://img.shields.io/badge/node-%3E%3D22.19-250d3a">
   <img alt="Version" src="https://img.shields.io/badge/version-0.1.0-b342e8">
 </p>
 
@@ -49,7 +49,7 @@ No usa modelos de IA: todo sale de datos medidos y reglas determinísticas.
 
 ## Requisitos
 
-- **Node.js 20 o superior** (`node -v`).
+- **Node.js 22.19 o superior** (`node -v`). Recomendado: Node 24.
 - **npm**.
 - **Chrome/Chromium** para Lighthouse. Puppeteer lo descarga al instalar; si falta, se resuelve con un comando.
 - Conexión a internet para auditar un sitio en vivo.

@@ -30,7 +30,7 @@
     "url": "https://github.com/makrozai/auditfox/issues"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22.19.0"
   },
   "type": "commonjs",
   "devDependencies": {
