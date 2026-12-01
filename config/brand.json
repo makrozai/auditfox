@@ -1,0 +1,19 @@
+{
+  "author": "makrozai",
+  "name": "Marco Condori",
+  "company": "makrozai",
+  "github": "https://github.com/makrozai",
+  "avatarUrl": "https://avatars.githubusercontent.com/u/21272079?v=4",
+  "role": "Front Developer & UX Designer · Performance, SEO & Experiencia Web",
+  "experience": "En GitHub desde 2016 · 55 repositorios públicos",
+  "ctaLabel": "Contactar en GitHub (@makrozai)",
+  "ctaUrl": "https://github.com/makrozai",
+  "palette": {
+    "bg": "#250d3a",
+    "surface": "#371357",
+    "surfaceAlt": "#5e1d89",
+    "accent": "#b342e8",
+    "soft": "#eb99ff",
+    "highlight": "#fffaca"
+  }
+}

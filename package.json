@@ -1,0 +1,44 @@
+{
+  "name": "auditfox",
+  "version": "0.1.0",
+  "description": "Auditorías web que se entienden: rendimiento, SEO, IA, tecnología, seguridad pasiva y reportes de cliente en PDF, dashboard y presentación.",
+  "scripts": {
+    "report": "node scripts/audit.mjs",
+    "audit": "node scripts/audit.mjs",
+    "check": "node scripts/check-syntax.mjs",
+    "test": "node scripts/check-syntax.mjs"
+  },
+  "keywords": [
+    "audit",
+    "seo",
+    "lighthouse",
+    "performance",
+    "accessibility",
+    "security",
+    "report-generator",
+    "nodejs",
+    "makrozai"
+  ],
+  "author": "Marco Condori (makrozai)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/makrozai/auditfox.git"
+  },
+  "homepage": "https://github.com/makrozai/auditfox#readme",
+  "bugs": {
+    "url": "https://github.com/makrozai/auditfox/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "type": "commonjs",
+  "devDependencies": {
+    "@unlighthouse/cli": "^0.20.0",
+    "crawlie": "^0.5.3",
+    "puppeteer": "^25.19.0"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4"
+  }
+}
